@@ -1,0 +1,11 @@
+鸳鸯共屏 0.5.4 第三方组件声明
+更新日期：2026-11-13
+自有代码使用专有软件许可，第三方代码独立适用下列原许可。以下全文包含版权、条件及免责条款。未宣称上游作者为本产品背书。
+
+Mac实际随包：m1ddc（waydabber，MIT），包含未修改的vendor源码所构建的bin/m1ddc工具。来源：https://github.com/waydabber/m1ddc 。许可证见m1ddc-MIT.txt。
+Windows实际随包：Python官方3.13.16 embeddable x64运行环境（PSF及其附带第三方许可），完整官方LICENSE见Python-3.13.16-LICENSE.txt。未修改解释器源码；发行配置python313._pth调整为只加载内置标准库、runtime和app目录。
+Windows实际随包：Go 1.26.8编译的启动器及运行时/标准库（BSD类许可），见Go-LICENSE.txt；标准库vendored golang.org/x组件许可一并附上。CGO关闭，不使用boringcrypto构建。
+构建工具：akavel/rsrc v0.10.2（MIT），用于生成Windows资源；不随应用分发工具程序，附rsrc-MIT.txt以记录构建来源。
+Mac外部环境依赖：Python 3.11+与cryptography（requirements指定50.0.2），由用户已有环境提供，本Mac包不包含解释器、cryptography库、OpenSSL或其wheel。附cryptography 50.0.2的BSD/Apache双许可供查阅；其环境或未来内置wheel中的OpenSSL、Rust等传递组件，以对应发行物的完整声明为准，不能用本说明代替。若以后改成内置运行环境，应重新核对并携带这些声明。
+系统组件：Mac通过系统Cocoa/WebKit和系统框架；Windows通过系统API、系统WebView/浏览器使用系统能力，不在包中分发这些系统组件。
+历史版本：0.5.3及以前的原MIT授权不被本次更改撤销，见LEGACY-MIT-0.5.3.txt；历史许可不代表0.5.4新增专有内容也按MIT授权。

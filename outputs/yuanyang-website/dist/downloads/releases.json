@@ -1,0 +1,15 @@
+{
+  "version": "0.5.4",
+  "files": [
+    {
+      "file": "Yuanyang-0.5.4-Mac-AppleSilicon.zip",
+      "bytes": 227710,
+      "sha256": "24c2adfde307d78f2640e688df2b230db8a3ab89942ed3df08dad2bd692c764d"
+    },
+    {
+      "file": "Yuanyang-0.5.4-Windows-x64.exe",
+      "bytes": 21765120,
+      "sha256": "18b8124c545b48d848a3205fb0b241e9bfda0ab4c6946bb371812292fc54fa76"
+    }
+  ]
+}

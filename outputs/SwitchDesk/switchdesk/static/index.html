@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>鸳鸯共屏 · SwitchDesk</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="鸳鸯共屏首页"><span class="logo"><svg viewBox="0 0 100 86" aria-hidden="true"><path fill="#1265ff" d="M48 23C35 23 35 3 22 3 11 3 6 12 8 20L0 25l10 3C6 33 5 43 5 51v9q0 12 14 12h24l16-14-16-13v8H24q-6 0-6-6 0-13 30-24Z"/><path fill="#6234ed" d="M52 23C65 23 65 3 78 3 89 3 94 12 92 20l8 5-10 3c4 5 5 15 5 23v9q0 12-14 12H57l-16-14 16-13v8h19q6 0 6-6 0-13-30-24Z"/><circle cx="19" cy="17" r="3" fill="white"/><circle cx="81" cy="17" r="3" fill="white"/><path d="M44 74h12v5h14v6H30v-6h14Z" fill="#1265ff"/></svg></span><span>鸳鸯共屏<small>YUANYANG</small></span></a>
+  <div class="workspace-tag"><span class="dot"></span> 我的双机工作区 <span class="beta">PREVIEW</span></div>
+  <nav aria-label="主导航">
+    <button class="nav active" data-page="desk"><span>▦</span> 工作台</button>
+    <button class="nav" data-page="transfers"><span>↗</span> 传输记录 <span id="transfer-count" class="count">0</span></button>
+    <button class="nav" data-page="settings"><span>⚙</span> 设备与设置</button>
+  </nav>
+  <div class="sidebar-note"><span class="mini-mark">⌁</span><strong>两台电脑，一屏切换。</strong><p>画面、键鼠和文件，<br>在两端轻松接续。</p></div>
+  <div class="sidebar-bottom"><button id="theme" class="text-button">◐ 切换外观</button><span>v0.5 · 本地运行</span></div>
+</aside>
+<main><div id="control-confirm-panel" class="notice hidden"><strong>正在试用对端键鼠</strong><p>请在 <span id="control-seconds">20</span> 秒内点击确认；未确认会自动恢复来源电脑键鼠。</p><button id="confirm-control" class="button primary">键鼠正常，继续共享</button></div>
+  <header><div class="breadcrumb">我的工作区 <span>/</span> <span id="page-label">工作台</span></div><button id="connect-top" class="connection-pill"><span id="header-dot" class="dot muted"></span><span id="header-status">等待连接</span></button></header>
+  <section id="page-desk" class="page">
+    <div class="page-heading"><div><div class="eyebrow">YOUR CONNECTED WORKSPACE</div><h1>一屏两端，自如切换<span class="accent">。</span></h1><p>Windows ↔ Windows、Mac ↔ Mac、Mac ↔ Windows，连接你的两台电脑。</p></div><button id="pair-button" class="button secondary">＋ 连接设备</button></div>
+    <div id="runtime-notice" class="notice hidden" role="alert"></div>
+    <div id="connection-notice" class="notice hidden" role="status"></div>
+    <div class="device-strip card">
+      <div class="device"><span class="device-icon">▱</span><div><span class="overline">这台电脑</span><strong id="local-name">正在检测</strong><span id="local-platform" class="device-caption">本机</span></div><span class="local-badge">本机</span></div>
+      <div class="device-link"><span class="link-line"></span><span id="link-symbol">⇄</span><span class="link-line"></span><small id="link-status">等待配对</small></div>
+      <div class="device peer-device"><span class="device-icon">▱</span><div><span class="overline">另一台电脑</span><strong id="peer-name">还未连接设备</strong><span id="peer-platform" class="device-caption">在另一台电脑上启动鸳鸯共屏</span></div></div>
+    </div>
+    <form id="display-form" class="card home-display">
+      <div class="card-heading"><div class="section-title"><span class="icon-tile purple">▱</span><h2>显示器与本机接口</h2></div><span id="display-config-tag" class="tag">待设置</span></div>
+      <p class="hint">当前屏幕显示这台电脑时，点击一次自动识别即可。另一台电脑也各操作一次。</p>
+      <div id="display-warning" class="display-warning" role="status">首次使用：请在这里设置显示器和本机接口，否则无法准确切回。</div>
+      <div class="auto-identify-row"><button type="button" id="match-input" class="button primary">自动识别本机接口</button><button type="button" id="scan" class="button secondary">重新检测显示器</button><span class="hint">无需填写接口编号</span></div><details id="advanced-display" class="advanced-display"><summary>高级设置 · 手动配置与诊断</summary><div class="display-fields"><label>共用显示器<select id="setting-display"><option value="">尚未检测到显示器</option></select></label>
+      <label>本机连接的接口<select id="setting-input"><option value="0">请选择本机接口</option><option value="15">DisplayPort 1 · 15</option><option value="16">DisplayPort 2 · 16</option><option value="17">HDMI 1 · 17</option><option value="18">HDMI 2 · 18</option><option value="21">USB-C（部分型号）· 21</option><option value="27">USB-C / Type-C · 27</option><option value="custom">自定义输入码</option></select></label>
+      <label id="custom-input-label" class="hidden">自定义输入码（十进制）<input id="custom-input" type="number" min="1" max="65535" placeholder="例如 210"></label>
+      <div class="display-actions"><button type="button" id="read-input" class="button secondary small">读取当前接口</button><button type="submit" class="button primary small">保存接口</button></div></div>
+      <div class="display-secondary"><label class="check-line"><input type="checkbox" id="setting-alternate">LG 特殊输入指令（仅 Mac）</label><button type="button" id="test-local" class="inline-link">测试切到本机输入 →</button></div>
+      </details><p id="switch-trace" class="hint hidden"></p>
+      <p id="scan-message" class="hint">检测到显示器不等于支持切屏；未设置时请先读取当前接口。</p>
+    </form>
+    <div class="dashboard-grid">
+      <div class="left-column">
+        <article class="switch-card card"><div class="card-heading"><div class="section-title"><span class="icon-tile purple">⇄</span><h2>画面切换</h2></div><span class="tag">DDC / CI</span></div>
+          <p class="section-description">下一段工作，从另一台电脑开始。</p>
+          <div class="switch-visual"><div class="monitor-shape"><div class="screen-symbol" id="monitor-symbol">M</div></div><div class="switch-path"><span>········</span><span class="round-arrow">→</span><span>········</span></div><div class="monitor-shape target"><div class="screen-symbol" id="target-symbol">W</div></div></div>
+          <button id="switch" class="button primary switch-button" disabled><span id="switch-label">连接另一台电脑</span><span>↗</span></button>
+          <label class="check-line"><input type="checkbox" id="switch-share"><span>切屏时，使用本机键鼠控制对端</span></label>
+          <div class="card-foot"><span class="dot muted" id="display-dot"></span><span id="display-status">正在检查显示器配置…</span><button class="inline-link" id="show-display">首页配置 ↑</button></div>
+        </article>
+        <article class="card input-card"><div class="card-heading"><div class="section-title"><span class="icon-tile green">⌘</span><h2>键鼠共享</h2></div><span id="input-mode" class="tag">各自操作</span></div><p class="section-description">USB、无线或蓝牙，保留你习惯的连接。</p>
+          <div class="control-options"><button id="control-local" class="control-option" disabled><span class="control-arrow">↗</span><strong>本机 → 对端</strong><small>先切到对端，再用本机键鼠操作</small></button><button id="control-peer" class="control-option" disabled><span class="control-arrow">↙</span><strong>对端 → 本机</strong><small>切到本机，使用对端键鼠操作</small></button></div>
+          <button id="stop" class="button stop-button">停止共享 · 返回本机</button>
+          <div class="shortcut-line"><span>紧急返回</span><kbd>Ctrl</kbd><kbd>Alt / ⌥</kbd><kbd>Shift</kbd><kbd>⌫</kbd></div>
+          <div id="permission-note" class="hint"></div>
+        </article>
+      </div>
+      <div class="right-column">
+        <article class="card file-card"><div class="card-heading"><div class="section-title"><span class="icon-tile blue">↗</span><h2>发送文件</h2></div><span class="tag">TLS 加密</span></div>
+          <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="选择或拖入文件"><div class="file-symbol">↥</div><strong>把文件放到这里</strong><p>直接传给另一台电脑</p><span class="button secondary small">选择文件</span><small>单个文件最大 10 GB</small></div>
+          <input type="file" id="file-picker" multiple hidden>
+          <div class="file-tools"><button id="folder-send" class="inline-link">发送文件夹 ZIP ↗</button><button id="open-received" class="inline-link">打开接收目录 ↗</button></div>
+          <div id="upload-progress" class="upload-progress hidden" role="status"></div>
+          <div class="recent-heading"><h3>最近传输</h3><button class="inline-link" data-goto="transfers">查看全部 →</button></div><div id="recent-list" class="recent-list"><div class="empty-state">还没有传输记录<br><small>第一份文件，从这里出发。</small></div></div>
+        </article>
+        <article class="card clipboard-card"><div class="section-title"><span class="icon-tile neutral">▤</span><h2>发送文字</h2></div><p>输入或粘贴文字，直接发送到另一台电脑。</p><button id="clipboard-send" class="button secondary full" disabled>输入文字并发送 →</button><small>无需启用剪贴板权限 · 仅发送你填写的文字</small><div id="text-inbox" class="text-inbox"></div></article>
+      </div>
+    </div>
+    <div class="bottom-note"><span>◇</span> 配对后直连两台设备，文件不经过云端。<span id="action-status"></span></div>
+  </section>
+  <section id="page-transfers" class="page hidden"><div class="page-heading"><div><div class="eyebrow">FILES, RIGHT WHERE YOU NEED THEM</div><h1>传输记录</h1><p>查看发送、接收与正在进行的任务。</p></div><button class="button secondary" id="open-received-2">打开接收目录 ↗</button></div><div class="card history-card"><div class="table-heading"><span>文件</span><span>方向</span><span>大小</span><span>状态 / 操作</span></div><div id="history-list"></div></div></section>
+  <section id="page-settings" class="page hidden"><div class="page-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1>设备与设置</h1><p>首次配置一次，之后切换更顺手。</p></div></div>
+    <form id="settings-form" class="settings-grid">
+
+      <article class="card settings-card"><h2>文件与剪贴板</h2><label>文件接收目录<input id="setting-directory" type="text" placeholder="本机绝对路径"></label><p class="hint">文件夹以 ZIP 传输，接收后自行解压。</p><label class="toggle-row"><span><strong>允许文本剪贴板</strong><small>只响应已核验的配对设备；点击发送时传输。</small></span><input type="checkbox" id="setting-clipboard"></label><hr><h2>权限与能力</h2><div id="permission-status" class="permission-status"></div><button type="button" id="diagnostics" class="button secondary small">生成诊断报告</button><p class="hint">macOS：系统设置 → 隐私与安全性 → 辅助功能、输入监控。为实际启动本程序的 Python / 终端授权后重启。</p><p class="hint">Windows 安装版关闭控制台后仍在托盘运行；右键托盘可打开控制台、停止共享或退出。登录启动与自动更新暂未提供。</p></article>
+      <article class="card settings-card"><h2>设备连接</h2><p class="hint">需要手动连接？打开连接窗口，查看本机地址或填写对端信息。</p><button type="button" id="open-manual" class="button secondary">手动连接与本机地址 →</button><div id="settings-peer" class="hint">尚未配对</div><button type="button" id="unpair" class="button danger-outline">解除本机配对</button><p class="hint">重新配对前需在两端各自解除配对。</p></article>
+      <div class="settings-save"><span>设置仅保存在这台电脑</span><button class="button primary" type="submit">保存设置</button></div>
+    </form>
+  </section>
+  <footer class="company-footer"><span>广州万牛教育科技有限公司版权所有</span><a href="mailto:gzcampus@outlook.com">联系邮箱：gzcampus@outlook.com</a><nav aria-label="法律文件"><a href="/terms.html" data-legal="terms">用户协议</a><a href="/privacy.html" data-legal="privacy">隐私协议</a><a href="/third-party.html" data-legal="third-party">第三方许可证</a></nav></footer>
+</main>
+</div>
+<dialog id="connect-dialog"><div class="modal-heading"><div><span class="eyebrow">CONNECT YOUR COMPUTERS</span><h2>附近的电脑</h2></div><button class="icon-button" id="close-connect" aria-label="关闭">×</button></div>
+<p class="hint">自动寻找同一局域网中运行新版鸳鸯共屏的电脑。选择设备后点击配对，无需填写 IP 和配对码。</p>
+<div id="paired-connection" class="paired-connection hidden"><div><strong id="paired-connection-name"></strong><p class="hint">换了路由器或找不到原设备？可直接解除本机配对，无需对端在线。重新配对前，两台电脑各解除一次。</p></div><button type="button" id="connect-unpair" class="button danger-outline small">解除配对</button></div>
+<div class="nearby-heading"><h3>可发现的设备</h3><button id="discover" class="button secondary small">重新搜索</button></div>
+<div id="nearby-devices" class="nearby-list"><p class="empty-state">正在寻找设备…</p></div><p id="discovery-note" class="hint"></p>
+<div id="incoming-pair" class="safety-panel hidden"><h3 id="incoming-title">收到配对请求</h3><p class="hint">核对发起端显示的安全码，一致时接受。无需输入数字。</p><code id="incoming-code"></code><div class="pair-decision"><button id="accept-pair" class="button primary">安全码一致，接受配对</button><button id="reject-pair" class="button secondary">拒绝</button></div></div>
+<div id="outgoing-pair" class="safety-panel hidden"><h3 id="outgoing-title">正在请求配对</h3><code id="outgoing-code"></code><p id="outgoing-note" class="hint">请在另一台电脑上接受配对。</p></div>
+<div id="safety-panel" class="safety-panel hidden"><h3>确认要连接的电脑</h3><p class="hint">对端已接受。确认下面的安全码与另一台电脑一致，然后完成配对。</p><code id="safety-code"></code><button id="confirm-pair" class="button primary full">安全码一致，完成配对</button></div><p id="pair-message" class="hint" role="status"></p>
+<details class="manual-pair"><summary><span>找不到设备？使用手动连接</span><small>查看本机地址 · 复制连接信息 · 填写对端配对码</small></summary><div class="manual-content"><section class="local-connection"><h3>本机信息 · 给另一台电脑填写</h3><p class="hint">以下是这台电脑的地址，请复制到另一台电脑的“另一台电脑的地址”输入框，勿填回本机。</p><div id="local-addresses" class="local-address-list">正在检测…</div></section>
+<div class="pair-step"><span class="step-number">1</span><div><h3>让另一台连接本机：生成本机配对码</h3><div class="pair-code-row"><code id="pair-code">— — — — — —</code><button id="generate-code" class="button secondary small">生成配对码</button></div><p id="pair-code-note" class="hint">有效期 2 分钟，最多尝试 5 次。</p></div></div>
+<div class="pair-step"><span class="step-number">2</span><form id="pair-form"><h3>从本机发起连接：填写另一台的信息</h3><p class="hint">请到另一台电脑的手动连接区域，复制它的本机地址，并生成配对码后填入下方。</p><label>另一台电脑的地址<input id="peer-address" placeholder="粘贴另一台电脑显示的地址（含端口）" required autocomplete="off"></label><label>另一台电脑生成的配对码<input id="peer-code" placeholder="6 位数字" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" required autocomplete="off"></label><button type="submit" class="button primary full">配对连接 →</button></form></div></div></details></dialog>
+<dialog id="folder-dialog"><div class="modal-heading"><h2>发送文件夹</h2><button class="icon-button" id="close-folder" aria-label="关闭">×</button></div><p class="hint">输入本机文件夹的绝对路径，将打包为 ZIP 发送。首版不跟随符号链接。</p><form id="folder-form"><label>文件夹路径<input id="folder-path" placeholder="/Users/你的名字/Documents/项目" required></label><button class="button primary full" type="submit">打包并发送 →</button></form></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+
+
+
+<dialog id="text-dialog"><div class="modal-heading"><h2>发送文字到另一台电脑</h2><button type="button" id="close-text" class="icon-button" aria-label="关闭文字窗口">×</button></div><form id="text-form"><label for="text-content">要发送的文字</label><textarea id="text-content" placeholder="在这里输入或粘贴文字…" maxlength="20000" required rows="9"></textarea><p class="hint">最多 20000 字。对端收到后可在首页查看、复制。接收内容仅保留在本次运行中。</p><button type="submit" class="button primary full">发送到对端 →</button></form></dialog>
+
+<dialog id="identify-dialog"><div class="modal-heading"><h2>确认本机接口</h2><button type="button" id="close-identify" class="icon-button" aria-label="关闭接口确认">×</button></div><p id="identify-message"></p><p class="hint">请确认当前画面来自这台电脑。只看显示器插口旁的名称，不需要知道接口编号。</p><div id="identify-candidates" class="identify-candidates"></div><p class="hint">这些选项不会自动轮流切屏。保存后先测试画面，再开启键鼠共享。</p></dialog><dialog id="legal-dialog"><div class="modal-heading"><h2 id="legal-title">用户协议</h2><button type="button" class="icon-button" id="close-legal" aria-label="关闭协议">×</button></div><div id="legal-content" class="legal-content"></div></dialog><script src="/app.js"></script></body></html>

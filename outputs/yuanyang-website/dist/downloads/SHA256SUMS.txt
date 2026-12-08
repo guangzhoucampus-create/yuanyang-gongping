@@ -1,0 +1,2 @@
+24c2adfde307d78f2640e688df2b230db8a3ab89942ed3df08dad2bd692c764d  Yuanyang-0.5.4-Mac-AppleSilicon.zip
+18b8124c545b48d848a3205fb0b241e9bfda0ab4c6946bb371812292fc54fa76  Yuanyang-0.5.4-Windows-x64.exe

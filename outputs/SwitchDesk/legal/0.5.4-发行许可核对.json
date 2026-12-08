@@ -1,0 +1,36 @@
+{
+  "version": "0.5.4",
+  "app_license": "proprietary; historical MIT rights retained",
+  "tests": 63,
+  "website_verified_files": 14,
+  "mac_signature": "ad-hoc verified, not notarized",
+  "windows_execution_verified": false,
+  "third_party_texts": {
+    "m1ddc-MIT.txt": "b01d3d1de4baa142bb3746588e70814d04eae071d104f8aff580f88e30bb4547",
+    "cryptography-50.0.2-LICENSE.APACHE.txt": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+    "Go-x-crypto-LICENSE.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "Go-x-text-LICENSE.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "cryptography-50.0.2-LICENSE.txt": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+    "Go-x-sys-LICENSE.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "Go-LICENSE.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "Python-3.13.16-LICENSE.txt": "62bec384df47b0328307db41455ff6ea2559e5546b394ac69148561b21703120",
+    "rsrc-MIT.txt": "0c2f900f9fed482de306f8e66fc2f2d1cf52e0e49218237bdcde6f68fad228e6",
+    "cryptography-50.0.2-LICENSE.BSD.txt": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+    "Go-x-net-LICENSE.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+  },
+  "download_files": {
+    "version": "0.5.4",
+    "files": [
+      {
+        "file": "Yuanyang-0.5.4-Mac-AppleSilicon.zip",
+        "bytes": 227710,
+        "sha256": "24c2adfde307d78f2640e688df2b230db8a3ab89942ed3df08dad2bd692c764d"
+      },
+      {
+        "file": "Yuanyang-0.5.4-Windows-x64.exe",
+        "bytes": 21765120,
+        "sha256": "18b8124c545b48d848a3205fb0b241e9bfda0ab4c6946bb371812292fc54fa76"
+      }
+    ]
+  }
+}

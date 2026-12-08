@@ -1,0 +1,35 @@
+# Local working material and build toolchains
+/work/
+.DS_Store
+**/__pycache__/
+*.py[cod]
+**/.venv/
+**/.env
+**/.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+**/device.crt
+**/settings.json
+**/latest-switch.json
+**/*.app/
+*.exe
+*.zip
+*.tar.gz
+*.dmg
+*.pkg
+# Track only maintained sources/assets from outputs
+/outputs/*
+!/outputs/SwitchDesk/
+!/outputs/yuanyang-website/
+!/outputs/鸳鸯共屏-品牌设计/
+!/outputs/双机切换软件-需求与开发计划.md
+/outputs/SwitchDesk/bin/
+/outputs/yuanyang-website/*
+!/outputs/yuanyang-website/dist/
+!/outputs/yuanyang-website/README.md
+!/outputs/yuanyang-website/DESIGN.md
+# The website download manifest is tracked; binaries are hosted on gp.stb.ink.
+/outputs/yuanyang-website/dist/downloads/*.exe
+/outputs/yuanyang-website/dist/downloads/*.zip

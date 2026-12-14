@@ -69,7 +69,7 @@ def main():
     shutil.copytree(ROOT/'switchdesk',app_root/'switchdesk',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     licenses=stage/'licenses';licenses.mkdir(exist_ok=True)
     shutil.copytree(ROOT/'legal/licenses',licenses,dirs_exist_ok=True)
-    shutil.copy2(ROOT/'LICENSE',licenses/'Yuanyang-PROPRIETARY-LICENSE.txt')
+    shutil.copy2(ROOT/'LICENSE',licenses/'Yuanyang-LICENSE.txt')
     for name in ('THIRD-PARTY-NOTICES.txt','LEGACY-MIT-0.5.3.txt'):shutil.copy2(ROOT/'legal'/name,licenses/name)
     shutil.copy2(runtime/'LICENSE.txt',licenses/'Python-LICENSE.txt')
     go_license=go.parent.parent/'LICENSE'

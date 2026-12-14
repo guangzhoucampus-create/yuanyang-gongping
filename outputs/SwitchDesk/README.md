@@ -96,8 +96,8 @@ Mac 显示器工具重建：`build-mac.command`。Mac 窗口重建：`build-app-
 
 ## 开源来源
 
-显示器工具内置 [m1ddc](https://github.com/waydabber/m1ddc) 的 MIT 源码与 ARM64 构建，许可证保留在 `vendor/m1ddc-LICENSE`，原始源码未修改。本项目没有直接集成 Deskflow、ShareMouse 或 LocalSend 的源码。从0.5.4起新分发自有代码使用根目录专有软件许可；0.5.3及更早已授予的MIT权利不撤销，历史许可见legal/LEGACY-MIT-0.5.3.txt。
+显示器工具内置 [m1ddc](https://github.com/waydabber/m1ddc) 的 MIT 源码与 ARM64 构建，许可证保留在 `vendor/m1ddc-LICENSE`，原始源码未修改。本项目没有直接集成 Deskflow、ShareMouse 或 LocalSend 的源码。2026-12-14起当前仓库自有源码改以MIT开源，见根目录LICENSE。此前0.5.4安装包曾使用专有许可，本次仅公开源码，未替换已发布安装包；0.5.3及更早已授予的MIT权利不受影响。
 
 Windows 运行环境来自 Python 官方，使用时随包附带 Python 与 Go 许可证。设备证书由启动器首次启动时单独生成，安装包不包含预置私钥、配对凭据或开发机配置。
 
-许可证分发：Mac应用Resources/licenses及Windows licenses目录携带自有LICENSE、历史声明、第三方声明与全文；界面底部“第三方许可证”可离线查看。
+许可证分发：Mac应用Resources/licenses及Windows licenses目录携带自有MIT LICENSE、历史声明、第三方声明与全文；界面底部“第三方许可证”可离线查看。
